@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Tester & Logs</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Secure API Dashboard</h1>
+            <div class="header-controls">
+                <button id="restartServer" class="btn-danger">Restart Server</button>
+                <div class="auth-section">
+                    <label for="apiKey">API Key:</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="apiKey" placeholder="Enter API Key" value="secret123">
+                        <span id="toggleApiKey" class="eye-icon">👁️</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <section class="api-tester">
+                <h2>User Management</h2>
+
+                <div class="actions">
+                    <button id="getUsers">Get All Users</button>
+                </div>
+
+                <div class="form-group">
+                    <h3>Create / Update User</h3>
+                    <input type="number" id="userId" placeholder="ID (for Update/Delete)">
+                    <input type="text" id="userName" placeholder="Name">
+                    <input type="email" id="userEmail" placeholder="Email">
+                    <div class="form-actions">
+                        <button id="createUser" class="btn-primary">Create</button>
+                        <button id="updateUser" class="btn-warning">Update</button>
+                        <button id="deleteUser" class="btn-danger">Delete</button>
+                    </div>
+                </div>
+
+                <div class="response-area">
+                    <h3>Response</h3>
+                    <pre id="apiResponse">No request made yet.</pre>
+                </div>
+            </section>
+
+            <section class="logs-section">
+                <h2>Server Logs</h2>
+                <div id="logsContainer" class="logs-container">
+                    <p>Waiting for logs...</p>
+                </div>
+                <button id="refreshLogs">Refresh Logs</button>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
