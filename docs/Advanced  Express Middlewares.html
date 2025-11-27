@@ -430,434 +430,14 @@ xref {
 <body>
 <div id="MainContent">
     <!-- Markdown Monster Content -->
-    <h1 id="express-middlewares-tutorial">Express Middlewares Tutorial</h1>
-<h2 id="dr-s-mojtaba-matinkhah">Dr S. Mojtaba Matinkhah</h2>
+    <h1 id="advanced--express-middlewares">Advanced  Express Middlewares</h1>
+<h3 id="dr-s-mojtaba-matinkhah">Dr S. Mojtaba Matinkhah</h3>
 <hr>
-<h3 id="step-1-setting-up-a-basic-express-server-easy">Step 1: Setting Up a Basic Express Server (Easy)</h3>
-<p>First, let’s create a simple server that responds with &quot;Hello, World!&quot;.</p>
-<h4 id="instructions">Instructions:</h4>
-<ol>
-<li>Create a new directory (e.g., <code>express-backend</code>) and navigate into it:
-<pre><code class="language-bash">mkdir express-backend &amp;&amp; cd express-backend
-</code></pre>
-</li>
-<li>Initialize a Node.js project:
-<pre><code class="language-bash">npm init -y
-</code></pre>
-</li>
-<li>Install Express:
-<pre><code class="language-bash">npm install express
-</code></pre>
-</li>
-<li>Create a file called <code>index.js</code> and add this code:</li>
-</ol>
-<h4 id="code">Code:</h4>
-<pre><code class="language-javascript">const express = require('express');
-const app = express();
-const port = 3000;
-
-app.get('/', (req, res) =&gt; {
-  res.send('Hello, World!');
-});
-
-app.listen(port, () =&gt; {
-  console.log(`Server running at http://localhost:${port}`);
-});
-</code></pre>
-<h4 id="run-it">Run It:</h4>
-<pre><code class="language-bash">node index.js
-</code></pre>
-<p>Visit <code>http://localhost:3000</code> in your browser or use a tool like Postman/curl. You’ll see &quot;Hello, World!&quot;.</p>
-<h4 id="explanation">Explanation:</h4>
-<ul>
-<li><code>express()</code> creates an Express application.</li>
-<li><code>app.get('/')</code> defines a route for HTTP GET requests to the root URL (<code>/</code>).</li>
-<li><code>res.send()</code> sends a response back to the client.</li>
-<li><code>app.listen()</code> starts the server on port 3000.</li>
-</ul>
-<hr>
-<h3 id="step-2-adding-routes-and-parameters-medium">Step 2: Adding Routes and Parameters (Medium)</h3>
-<p>Let’s expand this by adding multiple routes and handling URL parameters.</p>
-<h4 id="updated-indexjs">Updated <code>index.js</code>:</h4>
-<pre><code class="language-javascript">const express = require('express');
-const app = express();
-const port = 3000;
-
-// Root route
-app.get('/', (req, res) =&gt; {
-  res.send('Welcome to the homepage!');
-});
-
-// About route
-app.get('/about', (req, res) =&gt; {
-  res.send('This is the about page.');
-});
-
-// Dynamic route with URL parameter
-app.get('/user/:id', (req, res) =&gt; {
-  const userId = req.params.id;
-  res.send(`User ID: ${userId}`);
-});
-
-app.listen(port, () =&gt; {
-  console.log(`Server running at http://localhost:${port}`);
-});
-</code></pre>
-<h4 id="test-it">Test It:</h4>
-<ul>
-<li><code>http://localhost:3000/</code> → &quot;Welcome to the homepage!&quot;</li>
-<li><code>http://localhost:3000/about</code> → &quot;This is the about page.&quot;</li>
-<li><code>http://localhost:3000/user/123</code> → &quot;User ID: 123&quot;</li>
-</ul>
-<h4 id="explanation-1">Explanation:</h4>
-<ul>
-<li><code>/user/:id</code> uses a route parameter (<code>:id</code>), accessible via <code>req.params.id</code>.</li>
-<li>You can add as many routes as needed, each handling different paths or HTTP methods (e.g., <code>app.post()</code>, <code>app.put()</code>).</li>
-</ul>
-<hr>
-<h3 id="step-3-handling-post-requests-with-body-parsing-medium-complex">Step 3: Handling POST Requests with Body Parsing (Medium-Complex)</h3>
-<p>Now let’s handle POST requests, which are common for APIs (e.g., submitting data). Express needs middleware to parse incoming JSON data.</p>
-<h4 id="updated-indexjs-1">Updated <code>index.js</code>:</h4>
-<pre><code class="language-javascript">const express = require('express');
-const app = express();
-const port = 3000;
-
-// Middleware to parse JSON bodies
-app.use(express.json());
-
-// GET route
-app.get('/users', (req, res) =&gt; {
-  res.send('List of users');
-});
-
-// POST route
-app.post('/users', (req, res) =&gt; {
-  const { name, age } = req.body; // Extract data from request body
-  if (!name || !age) {
-    return res.status(400).send('Name and age are required');
-  }
-  res.status(201).send(`User created: ${name}, Age: ${age}`);
-});
-
-app.listen(port, () =&gt; {
-  console.log(`Server running at http://localhost:${port}`);
-});
-</code></pre>
-<h4 id="explanation-2">Explanation:</h4>
-<ul>
-<li><code>app.use(express.json())</code> parses incoming JSON payloads into <code>req.body</code>.</li>
-<li><code>res.status()</code> sets the HTTP status code (e.g., 201 for &quot;Created&quot;, 400 for &quot;Bad Request&quot;).</li>
-</ul>
-<h4 id="test-it-1">Test It:</h4>
-<ul>
-<li>Use Postman to send a POST request to <code>http://localhost:3000/users</code> with this JSON body:
-<pre><code class="language-json">{
-  &quot;name&quot;: &quot;Alice&quot;,
-  &quot;age&quot;: 25
-}
-</code></pre>
-To send a POST request to <code>http://localhost:3000/users</code> with the JSON body using <code>curl</code>, you can use the following command:</li>
-</ul>
-<pre><code class="language-bash">curl -X POST http://localhost:3000/users \
-  -H &quot;Content-Type: application/json&quot; \
-  -d '{&quot;name&quot;: &quot;Alice&quot;, &quot;age&quot;: 25}'
-</code></pre>
-<ul>
-<li><p><code>-X POST</code>: Specifies the request method is POST.</p>
-</li>
-<li><p><code>http://localhost:3000/users</code>: The URL you’re sending the request to.</p>
-</li>
-<li><p><code>-H &quot;Content-Type: application/json&quot;</code>: Sets the header to tell the server you're sending JSON data.</p>
-</li>
-<li><p><code>-d '{...}'</code>: Sends the actual data (payload) as a JSON-formatted string.</p>
-<p>Response: &quot;User created: Alice, Age: 25&quot;</p>
-</li>
-<li><p>Try it without <code>name</code> or <code>age</code> to see the error.</p>
-</li>
-</ul>
-<hr>
-<h3 id="step-4-adding-a-simple-in-memory-database-complex">Step 4: Adding a Simple In-Memory Database (Complex)</h3>
-<p>Let’s simulate a backend with CRUD operations (Create, Read, Update, Delete) using an in-memory array (later, you’d use a real database like MongoDB).</p>
-<h4 id="updated-indexjs-2">Updated <code>index.js</code>:</h4>
-<pre><code class="language-javascript">const express = require('express');
-const app = express();
-const port = 3000;
-
-app.use(express.json());
-
-// In-memory &quot;database&quot;
-let users = [
-  { id: 1, name: 'Alice', age: 25 },
-  { id: 2, name: 'Bob', age: 30 }
-];
-
-// GET all users
-app.get('/users', (req, res) =&gt; {
-  res.json(users);
-});
-
-// GET user by ID
-app.get('/users/:id', (req, res) =&gt; {
-  const user = users.find(u =&gt; u.id === parseInt(req.params.id));
-  if (!user) return res.status(404).send('User not found');
-  res.json(user);
-});
-
-// POST create user
-app.post('/users', (req, res) =&gt; {
-  const { name, age } = req.body;
-  if (!name || !age) return res.status(400).send('Name and age are required');
-  const newUser = { id: users.length + 1, name, age };
-  users.push(newUser);
-  res.status(201).json(newUser);
-});
-
-// PUT update user
-app.put('/users/:id', (req, res) =&gt; {
-  const user = users.find(u =&gt; u.id === parseInt(req.params.id));
-  if (!user) return res.status(404).send('User not found');
-  const { name, age } = req.body;
-  user.name = name || user.name;
-  user.age = age || user.age;
-  res.json(user);
-});
-
-// DELETE user
-app.delete('/users/:id', (req, res) =&gt; {
-  const userIndex = users.findIndex(u =&gt; u.id === parseInt(req.params.id));
-  if (userIndex === -1) return res.status(404).send('User not found');
-  users.splice(userIndex, 1);
-  res.status(204).send(); // No content
-});
-
-app.listen(port, () =&gt; {
-  console.log(`Server running at http://localhost:${port}`);
-});
-</code></pre>
-<h4 id="test-it-2">Test It:</h4>
-<ul>
-<li><strong>GET</strong> <code>http://localhost:3000/users</code> → Returns all users.</li>
-<li><strong>GET</strong> <code>http://localhost:3000/users/1</code> → Returns Alice’s data.</li>
-<li><strong>POST</strong> <code>http://localhost:3000/users</code> with <code>{&quot;name&quot;: &quot;Charlie&quot;, &quot;age&quot;: 28}</code> → Adds Charlie.</li>
-<li><strong>PUT</strong> <code>http://localhost:3000/users/1</code> with <code>{&quot;name&quot;: &quot;Alicia&quot;}</code> → Updates Alice’s name.</li>
-<li><strong>DELETE</strong> <code>http://localhost:3000/users/2</code> → Removes Bob.</li>
-</ul>
-<h4 id="explanation-3">Explanation:</h4>
-<ul>
-<li><code>users</code> array acts as a mock database.</li>
-<li>HTTP methods (<code>GET</code>, <code>POST</code>, <code>PUT</code>, <code>DELETE</code>) implement full CRUD.</li>
-<li>Error handling (e.g., 404 for &quot;Not Found&quot;) improves robustness.</li>
-</ul>
-<hr>
-<p>Let’s refactor the previous complex example (the CRUD API with an in-memory database) into a scalable structure by splitting it into separate files for routes, controllers, and models. This approach follows the <strong>MVC (Model-View-Controller)</strong> pattern, though since this is an API, we’ll skip the &quot;View&quot; part and focus on routes, controllers, and models.</p>
-<hr>
-<h3 id="project-structure">Project Structure</h3>
-<p>Here’s how we’ll organize the files:</p>
-<pre><code>express-backend/
-├── models/
-│   └── user.js         # Model for user data
-├── controllers/
-│   └── user.js        # Logic for handling requests
-├── routes/
-│   └── user.js        # Route definitions
-├── index.js           # Main server file
-├── package.json
-└── node_modules/
-</code></pre>
-<h4 id="steps">Steps:</h4>
-<ol>
-<li>If you haven’t already, set up the project as before:
-<pre><code class="language-bash">mkdir express-backend &amp;&amp; cd express-backend
-npm init -y
-npm install express
-</code></pre>
-</li>
-<li>Create the directory structure:
-<pre><code class="language-bash">mkdir models controllers routes
-touch models/user.js controllers/user.js routes/user.js index.js
-</code></pre>
-</li>
-</ol>
-<hr>
-<h3 id="step-1-model-modelsuserjs">Step 1: Model (<code>models/user.js</code>)</h3>
-<p>The model defines the data structure and handles data operations. For simplicity, we’ll keep the in-memory array here, but in a real app, this would connect to a database.</p>
-<pre><code class="language-javascript">// models/user.js
-let users = [
-  { id: 1, name: 'Alice', age: 25 },
-  { id: 2, name: 'Bob', age: 30 }
-];
-
-const getAllUsers = () =&gt; users;
-
-const getUserById = (id) =&gt; users.find(u =&gt; u.id === parseInt(id));
-
-const createUser = (name, age) =&gt; {
-  const newUser = { id: users.length + 1, name, age };
-  users.push(newUser);
-  return newUser;
-};
-
-const updateUser = (id, name, age) =&gt; {
-  const user = users.find(u =&gt; u.id === parseInt(id));
-  if (!user) return null;
-  user.name = name || user.name;
-  user.age = age || user.age;
-  return user;
-};
-
-const deleteUser = (id) =&gt; {
-  const userIndex = users.findIndex(u =&gt; u.id === parseInt(id));
-  if (userIndex === -1) return false;
-  users.splice(userIndex, 1);
-  return true;
-};
-
-module.exports = {
-  getAllUsers,
-  getUserById,
-  createUser,
-  updateUser,
-  deleteUser
-};
-</code></pre>
-<h4 id="explanation-4">Explanation:</h4>
-<ul>
-<li>This file encapsulates all data-related logic.</li>
-<li>Each function represents a CRUD operation, returning data or a success/failure indicator.</li>
-</ul>
-<hr>
-<h3 id="step-2-controller-controllersuserjs">Step 2: Controller (<code>controllers/user.js</code>)</h3>
-<p>The controller handles the request/response logic, interacting with the model.</p>
-<pre><code class="language-javascript">// controllers/user.js
-const User = require('../models/user');
-
-// GET all users
-const getAllUsers = (req, res) =&gt; {
-  const users = User.getAllUsers();
-  res.json(users);
-};
-
-// GET user by ID
-const getUserById = (req, res) =&gt; {
-  const user = User.getUserById(req.params.id);
-  if (!user) return res.status(404).send('User not found');
-  res.json(user);
-};
-
-// POST create user
-const createUser = (req, res) =&gt; {
-  const { name, age } = req.body;
-  if (!name || !age) return res.status(400).send('Name and age are required');
-  const newUser = User.createUser(name, age);
-  res.status(201).json(newUser);
-};
-
-// PUT update user
-const updateUser = (req, res) =&gt; {
-  const { name, age } = req.body;
-  const updatedUser = User.updateUser(req.params.id, name, age);
-  if (!updatedUser) return res.status(404).send('User not found');
-  res.json(updatedUser);
-};
-
-// DELETE user
-const deleteUser = (req, res) =&gt; {
-  const success = User.deleteUser(req.params.id);
-  if (!success) return res.status(404).send('User not found');
-  res.status(204).send();
-};
-
-module.exports = {
-  getAllUsers,
-  getUserById,
-  createUser,
-  updateUser,
-  deleteUser
-};
-</code></pre>
-<h4 id="explanation-5">Explanation:</h4>
-<ul>
-<li>Each function corresponds to a route, handling HTTP responses (status codes, JSON data).</li>
-<li>It calls the model’s methods and sends appropriate responses based on the outcome.</li>
-</ul>
-<hr>
-<h3 id="step-3-routes-routesuserjs">Step 3: Routes (<code>routes/user.js</code>)</h3>
-<p>The routes file defines the API endpoints and maps them to controller functions.</p>
-<pre><code class="language-javascript">// routes/user.js
-const express = require('express');
-const router = express.Router();
-const userController = require('../controllers/user');
-
-// Define routes
-router.get('/', userController.getAllUsers);
-router.get('/:id', userController.getUserById);
-router.post('/', userController.createUser);
-router.put('/:id', userController.updateUser);
-router.delete('/:id', userController.deleteUser);
-
-module.exports = router;
-</code></pre>
-<h4 id="explanation-6">Explanation:</h4>
-<ul>
-<li><code>express.Router()</code> creates a modular router for user-related endpoints.</li>
-<li>Each HTTP method maps to a controller function.</li>
-<li>The base path (<code>/users</code>) will be added in the main file.</li>
-</ul>
-<hr>
-<h3 id="step-4-main-server-file-indexjs">Step 4: Main Server File (<code>index.js</code>)</h3>
-<p>The main file ties everything together, setting up the server and mounting the routes.</p>
-<pre><code class="language-javascript">// index.js
-const express = require('express');
-const app = express();
-const port = 3000;
-
-// Middleware
-app.use(express.json());
-
-// Mount routes
-const userRoutes = require('./routes/user');
-app.use('/users', userRoutes);
-
-// Start server
-app.listen(port, () =&gt; {
-  console.log(`Server running at http://localhost:${port}`);
-});
-</code></pre>
-<h4 id="explanation-7">Explanation:</h4>
-<ul>
-<li><code>app.use('/users', userRoutes)</code> mounts all user routes under <code>/users</code>.</li>
-<li>For example, <code>GET /users</code> calls <code>userController.getAllUsers</code>.</li>
-</ul>
-<hr>
-<h3 id="running-the-project">Running the Project</h3>
-<ol>
-<li>Ensure all files are saved in the structure above.</li>
-<li>Run the server:
-<pre><code class="language-bash">node index.js
-</code></pre>
-</li>
-<li>Test the API (same as before):
-<ul>
-<li><code>GET http://localhost:3000/users</code> → List all users.</li>
-<li><code>GET http://localhost:3000/users/1</code> → Get user with ID 1.</li>
-<li><code>POST http://localhost:3000/users</code> with <code>{&quot;name&quot;: &quot;Charlie&quot;, &quot;age&quot;: 28}</code> → Create a user.</li>
-<li><code>PUT http://localhost:3000/users/1</code> with <code>{&quot;name&quot;: &quot;Alicia&quot;}</code> → Update user 1.</li>
-<li><code>DELETE http://localhost:3000/users/2</code> → Delete user 2.</li>
-</ul>
-</li>
-</ol>
-<hr>
-<h3 id="benefits-of-this-structure">Benefits of This Structure</h3>
-<ul>
-<li><strong>Scalability</strong>: Add new features (e.g., <code>/products</code>) by creating new route, controller, and model files.</li>
-<li><strong>Maintainability</strong>: Logic is separated—routes define endpoints, controllers handle responses, models manage data.</li>
-<li><strong>Modularity</strong>: Easy to swap the in-memory array for a database (e.g., MongoDB) by updating only the model.</li>
-</ul>
-<hr>
-<p>Let’s enhance the Express backend by adding middleware for logging and authentication, along with a global error-handling middleware in <code>index.js</code>. This will make the application more robust and production-ready. I’ll build on the previous scalable structure, so ensure you have that setup (routes, controllers, models) in place.</p>
+<h1 id="cors-cross-origin-resource-sharing">CORS (Cross-Origin Resource Sharing)</h1>
+<p>Let’s add CORS (Cross-Origin Resource Sharing) support to the Express backend using the <code>cors</code> middleware. This is essential when your backend API is accessed from a different origin (e.g., a frontend app running on <code>http://localhost:3001</code> while the backend is on <code>http://localhost:3000</code>). We’ll build on the previous setup with environment variables, rate limiting, and error handling.</p>
 <hr>
 <h3 id="updated-project-structure">Updated Project Structure</h3>
-<p>We’ll keep the same structure but modify <code>index.js</code> and add middleware examples. For completeness, I’ll also tweak the controller to throw errors we can catch globally.</p>
+<p>We’ll install the <code>cors</code> package and update <code>index.js</code>. The structure remains largely the same:</p>
 <pre><code>express-backend/
 ├── models/
 │   └── user.js
@@ -865,22 +445,28 @@ app.listen(port, () =&gt; {
 │   └── user.js
 ├── routes/
 │   └── user.js
-├── index.js           # Updated with middleware and error handling
+├── .env
+├── index.js          # Updated with CORS middleware
 ├── package.json
 └── node_modules/
 </code></pre>
-<hr>
-<h3 id="step-1-adding-middleware">Step 1: Adding Middleware</h3>
-<p>We’ll add two types of middleware:</p>
+<h4 id="step">Step:</h4>
 <ol>
-<li><strong>Logging Middleware</strong>: Logs incoming requests (method, path, timestamp).</li>
-<li><strong>Authentication Middleware</strong>: Simulates checking an API key (in a real app, this could use JWT or OAuth).</li>
+<li>Install the <code>cors</code> package:
+<pre><code class="language-bash">npm install cors
+</code></pre>
+</li>
 </ol>
-<h4 id="updated-indexjs-3">Updated <code>index.js</code>:</h4>
+<hr>
+<h3 id="adding-cors-middleware">Adding CORS Middleware</h3>
+<p>We’ll configure CORS globally and also show how to apply it selectively with custom options.</p>
+<h4 id="updated-indexjs">Updated <code>index.js</code>:</h4>
 <pre><code class="language-javascript">// index.js
+require('dotenv').config();
 const express = require('express');
+const rateLimit = require('express-rate-limit');
+const cors = require('cors'); // New: Import cors
 const app = express();
-const port = 3000;
 
 // Middleware: Parse JSON bodies
 app.use(express.json());
@@ -888,25 +474,37 @@ app.use(express.json());
 // Custom Middleware 1: Logging
 const logger = (req, res, next) =&gt; {
   console.log(`${req.method} ${req.path} - ${new Date().toISOString()}`);
-  next(); // Pass control to the next middleware/route
+  next();
 };
 app.use(logger);
+
+// Middleware: CORS (global, basic configuration)
+app.use(cors()); // Allows all origins by default
 
 // Custom Middleware 2: Simple Authentication
 const auth = (req, res, next) =&gt; {
   const apiKey = req.headers['x-api-key'];
-  if (!apiKey || apiKey !== 'secret-key') {
+  if (!apiKey || apiKey !== process.env.API_KEY) {
     const error = new Error('Unauthorized: Invalid or missing API key');
     error.status = 401;
-    return next(error); // Pass error to global error handler
+    return next(error);
   }
   next();
 };
-// Apply auth middleware to all /users routes
+
+// Middleware: Rate Limiting
+const limiter = rateLimit({
+  windowMs: 15 * 60 * 1000, // 15 minutes
+  max: 100, // Limit each IP to 100 requests per windowMs
+  message: 'Too many requests from this IP, please try again later.'
+});
+app.use(limiter);
+
+// Mount routes with auth middleware
 const userRoutes = require('./routes/user');
 app.use('/users', auth, userRoutes);
 
-// Global Error-Handling Middleware (must be last)
+// Global Error-Handling Middleware
 app.use((err, req, res, next) =&gt; {
   console.error(`Error: ${err.message}`);
   res.status(err.status || 500).json({
@@ -918,22 +516,536 @@ app.use((err, req, res, next) =&gt; {
 });
 
 // Start server
+const port = process.env.PORT || 3000;
 app.listen(port, () =&gt; {
   console.log(`Server running at http://localhost:${port}`);
 });
+
+module.exports = { auth };
 </code></pre>
-<h4 id="explanation-8">Explanation:</h4>
+<h4 id="explanation">Explanation:</h4>
 <ul>
-<li><strong>Logging Middleware</strong>: Runs for every request, logging the method, path, and timestamp. <code>next()</code> ensures the request continues.</li>
-<li><strong>Auth Middleware</strong>: Checks for an <code>x-api-key</code> header. If it’s missing or incorrect, it throws an error and passes it to the error handler via <code>next(error)</code>.</li>
-<li><strong>Error Middleware</strong>: Takes four parameters (<code>err, req, res, next</code>) and catches any errors thrown in the app. It sends a JSON response with the error details.</li>
+<li><strong><code>cors()</code></strong>: By default, <code>app.use(cors())</code> enables CORS for all routes, allowing requests from any origin with standard headers (e.g., <code>GET</code>, <code>POST</code>). It sets headers like <code>Access-Control-Allow-Origin: *</code>.</li>
+<li><strong>Order</strong>: CORS middleware is placed early in the stack (after <code>express.json()</code> and <code>logger</code>) to ensure CORS headers are added before route handling.</li>
 </ul>
 <hr>
-<h3 id="step-2-throwing-errors-in-the-controller">Step 2: Throwing Errors in the Controller</h3>
-<p>Let’s modify <code>controllers/user.js</code> to throw errors explicitly, so we can test the global error handler.</p>
+<h3 id="testing-basic-cors">Testing Basic CORS</h3>
+<ol>
+<li>Start the server:
+<pre><code class="language-bash">node index.js
+</code></pre>
+</li>
+<li>Use a frontend (e.g., a simple HTML file with JavaScript) or a tool like Postman:
+<ul>
+<li>Create an HTML file (<code>index.html</code>) served from a different port (e.g., <code>http://localhost:3001</code>):
+<pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;body&gt;
+  &lt;button onclick=&quot;fetchUsers()&quot;&gt;Fetch Users&lt;/button&gt;
+  &lt;script&gt;
+    function fetchUsers() {
+      fetch('http://localhost:3000/users', {
+        headers: { 'x-api-key': 'secret-key' }
+      })
+        .then(res =&gt; res.json())
+        .then(data =&gt; console.log(data))
+        .catch(err =&gt; console.error(err));
+    }
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+</li>
+<li>Serve it with a tool like <code>live-server</code> (install via <code>npm install -g live-server</code>, then run <code>live-server</code> in the directory).</li>
+</ul>
+</li>
+<li>Click the button. You’ll see the user list in the console, and no CORS errors will appear in the browser.</li>
+</ol>
+<hr>
+<h3 id="customizing-cors-advanced">Customizing CORS (Advanced)</h3>
+<p>For more control, let’s restrict CORS to specific origins and methods, and apply it selectively.</p>
+<h4 id="updated-indexjs-with-custom-cors">Updated <code>index.js</code> with Custom CORS:</h4>
+<pre><code class="language-javascript">// index.js
+require('dotenv').config();
+const express = require('express');
+const rateLimit = require('express-rate-limit');
+const cors = require('cors');
+const app = express();
+
+// Middleware: Parse JSON bodies
+app.use(express.json());
+
+// Custom Middleware 1: Logging
+const logger = (req, res, next) =&gt; {
+  console.log(`${req.method} ${req.path} - ${new Date().toISOString()}`);
+  next();
+};
+app.use(logger);
+
+// Custom CORS configuration
+const corsOptions = {
+  origin: 'http://localhost:3001', // Allow only this origin
+  methods: ['GET', 'POST'], // Allow only these methods
+  allowedHeaders: ['x-api-key', 'Content-Type'], // Allow these headers
+  optionsSuccessStatus: 200 // For legacy browsers
+};
+
+// Apply CORS selectively to /users routes
+const auth = (req, res, next) =&gt; {
+  const apiKey = req.headers['x-api-key'];
+  if (!apiKey || apiKey !== process.env.API_KEY) {
+    const error = new Error('Unauthorized: Invalid or missing API key');
+    error.status = 401;
+    return next(error);
+  }
+  next();
+};
+
+// Middleware: Rate Limiting
+const limiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 100,
+  message: 'Too many requests from this IP, please try again later.'
+});
+app.use(limiter);
+
+// Mount routes with CORS and auth
+const userRoutes = require('./routes/user');
+app.use('/users', cors(corsOptions), auth, userRoutes);
+
+// Global Error-Handling Middleware
+app.use((err, req, res, next) =&gt; {
+  console.error(`Error: ${err.message}`);
+  res.status(err.status || 500).json({
+    error: {
+      message: err.message || 'Internal Server Error',
+      status: err.status || 500
+    }
+  });
+});
+
+// Start server
+const port = process.env.PORT || 3000;
+app.listen(port, () =&gt; {
+  console.log(`Server running at http://localhost:${port}`);
+});
+
+module.exports = { auth };
+</code></pre>
+<h4 id="explanation-1">Explanation:</h4>
+<ul>
+<li><strong><code>corsOptions</code></strong>:
+<ul>
+<li><code>origin</code>: Restricts requests to <code>http://localhost:3001</code>. Requests from other origins (e.g., <code>http://localhost:3002</code>) will be blocked.</li>
+<li><code>methods</code>: Limits to <code>GET</code> and <code>POST</code>. A <code>PUT</code> request would fail with a CORS error.</li>
+<li><code>allowedHeaders</code>: Permits only specified headers.</li>
+</ul>
+</li>
+<li><strong>Selective Application</strong>: <code>cors(corsOptions)</code> is applied only to <code>/users</code> routes, not globally.</li>
+</ul>
+<hr>
+<h3 id="testing-custom-cors">Testing Custom CORS</h3>
+<ol>
+<li>Restart the server:
+<pre><code class="language-bash">node index.js
+</code></pre>
+</li>
+<li>Test from <code>http://localhost:3001</code> (allowed):
+<ul>
+<li>Use the same <code>index.html</code> as above, served on port 3001.</li>
+<li><code>GET http://localhost:3000/users</code> with <code>x-api-key: secret-key</code> works fine.</li>
+</ul>
+</li>
+<li>Test from a different origin (e.g., <code>http://localhost:3002</code>):
+<ul>
+<li>Serve the same HTML on port 3002.</li>
+<li>Open the browser console: You’ll see a CORS error like:
+<pre><code>Access to fetch at 'http://localhost:3000/users' from origin 'http://localhost:3002' has been blocked by CORS policy...
+</code></pre>
+</li>
+</ul>
+</li>
+<li>Test a disallowed method:
+<ul>
+<li>Send a <code>PUT http://localhost:3000/users/1</code> from <code>http://localhost:3001</code>.</li>
+<li>Browser blocks it with a CORS error due to <code>methods: ['GET', 'POST']</code>.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h3 id="dynamic-cors-origins">Dynamic CORS Origins</h3>
+<p>For production, you might want to allow multiple origins dynamically (e.g., from an environment variable).</p>
+<h4 id="update-env">Update <code>.env</code>:</h4>
+<pre><code class="language-plaintext">PORT=3000
+API_KEY=secret-key
+ALLOWED_ORIGINS=http://localhost:3001,http://example.com
+</code></pre>
+<h4 id="update-indexjs">Update <code>index.js</code>:</h4>
+<pre><code class="language-javascript">// index.js (snippet)
+const corsOptions = {
+  origin: (origin, callback) =&gt; {
+    const allowedOrigins = process.env.ALLOWED_ORIGINS.split(',');
+    if (!origin || allowedOrigins.includes(origin)) {
+      callback(null, true); // Allow request
+    } else {
+      callback(new Error('Not allowed by CORS'));
+    }
+  },
+  methods: ['GET', 'POST'],
+  allowedHeaders: ['x-api-key', 'Content-Type'],
+  optionsSuccessStatus: 200
+};
+
+// Apply to /users routes
+app.use('/users', cors(corsOptions), auth, userRoutes);
+</code></pre>
+<h4 id="explanation-2">Explanation:</h4>
+<ul>
+<li><strong><code>origin</code> Function</strong>: Checks if the request’s origin is in the allowed list or if it’s absent (e.g., server-to-server requests). If not, it throws an error caught by the global handler.</li>
+</ul>
+<h1 id="helmet-and-morgan">Helmet and Morgan</h1>
+<hr>
+<p>Since we’ve already added CORS as middleware, let’s expand on the &quot;Advanced Middleware&quot; theme by introducing two powerful additions: <strong>Helmet</strong> for security headers and <strong>Morgan</strong> for enhanced request logging. These will complement the existing middleware stack (logging, rate limiting, authentication, CORS) and make the Express backend more robust and production-ready. We’ll build on the previous setup with environment variables, CORS, and error handling.</p>
+<hr>
+<h3 id="updated-project-structure-1">Updated Project Structure</h3>
+<p>We’ll install <code>helmet</code> and <code>morgan</code>, then update <code>index.js</code>. Here’s the structure:</p>
+<pre><code>express-backend/
+├── models/
+│   └── user.js
+├── controllers/
+│   └── user.js
+├── routes/
+│   └── user.js
+├── .env
+├── index.js          # Updated with Helmet and Morgan
+├── package.json
+└── node_modules/
+</code></pre>
+<h4 id="step-1">Step:</h4>
+<ol>
+<li>Install the new packages:
+<pre><code class="language-bash">npm install helmet morgan
+</code></pre>
+</li>
+</ol>
+<hr>
+<h3 id="step-1-adding-helmet-middleware">Step 1: Adding Helmet Middleware</h3>
+<p><strong>Helmet</strong> secures the app by setting various HTTP headers to protect against common vulnerabilities (e.g., XSS, clickjacking).</p>
+<h4 id="updated-indexjs-1">Updated <code>index.js</code>:</h4>
+<pre><code class="language-javascript">// index.js
+require('dotenv').config();
+const express = require('express');
+const rateLimit = require('express-rate-limit');
+const cors = require('cors');
+const helmet = require('helmet'); // New: Import helmet
+const morgan = require('morgan'); // New: Import morgan
+const app = express();
+
+// Middleware: Parse JSON bodies
+app.use(express.json());
+
+// Middleware: Helmet (security headers)
+app.use(helmet());
+
+// Custom Middleware: Basic Logging (replaced by Morgan later)
+const logger = (req, res, next) =&gt; {
+  console.log(`${req.method} ${req.path} - ${new Date().toISOString()}`);
+  next();
+};
+app.use(logger);
+
+// Middleware: CORS with dynamic origins
+const corsOptions = {
+  origin: (origin, callback) =&gt; {
+    const allowedOrigins = process.env.ALLOWED_ORIGINS.split(',');
+    if (!origin || allowedOrigins.includes(origin)) {
+      callback(null, true);
+    } else {
+      callback(new Error('Not allowed by CORS'));
+    }
+  },
+  methods: ['GET', 'POST'],
+  allowedHeaders: ['x-api-key', 'Content-Type'],
+  optionsSuccessStatus: 200
+};
+
+// Middleware: Authentication
+const auth = (req, res, next) =&gt; {
+  const apiKey = req.headers['x-api-key'];
+  if (!apiKey || apiKey !== process.env.API_KEY) {
+    const error = new Error('Unauthorized: Invalid or missing API key');
+    error.status = 401;
+    return next(error);
+  }
+  next();
+};
+
+// Middleware: Rate Limiting
+const limiter = rateLimit({
+  windowMs: 15 * 60 * 1000, // 15 minutes
+  max: 100, // 100 requests per IP
+  message: 'Too many requests from this IP, please try again later.'
+});
+app.use(limiter);
+
+// Mount routes
+const userRoutes = require('./routes/user');
+app.use('/users', cors(corsOptions), auth, userRoutes);
+
+// Global Error-Handling Middleware
+app.use((err, req, res, next) =&gt; {
+  console.error(`Error: ${err.message}`);
+  res.status(err.status || 500).json({
+    error: {
+      message: err.message || 'Internal Server Error',
+      status: err.status || 500
+    }
+  });
+});
+
+// Start server
+const port = process.env.PORT || 3000;
+app.listen(port, () =&gt; {
+  console.log(`Server running at http://localhost:${port}`);
+});
+
+module.exports = { auth };
+</code></pre>
+<h4 id="explanation-3">Explanation:</h4>
+<ul>
+<li><strong><code>helmet()</code></strong>: Adds security headers like:
+<ul>
+<li><code>X-Content-Type-Options: nosniff</code> (prevents MIME-type sniffing).</li>
+<li><code>X-Frame-Options: DENY</code> (blocks clickjacking).</li>
+<li><code>Content-Security-Policy</code> (mitigates XSS, though it’s strict by default).</li>
+</ul>
+</li>
+<li><strong>Placement</strong>: Early in the middleware stack to ensure headers are set before responses are sent.</li>
+</ul>
+<h4 id="testing-helmet">Testing Helmet:</h4>
+<ol>
+<li>Start the server:
+<pre><code class="language-bash">node index.js
+</code></pre>
+</li>
+<li>Send a request (e.g., <code>GET http://localhost:3000/users</code> with <code>x-api-key: secret-key</code>).</li>
+<li>Inspect the response headers in Postman or browser dev tools:
+<ul>
+<li>You’ll see headers like <code>X-Powered-By</code> removed, <code>X-Frame-Options: DENY</code>, etc.</li>
+</ul>
+</li>
+</ol>
+<h4 id="customizing-helmet">Customizing Helmet:</h4>
+<p>For finer control (e.g., allowing iframes from a specific domain):</p>
+<pre><code class="language-javascript">app.use(helmet({
+  frameguard: { action: 'allow-from', domain: 'http://example.com' }
+}));
+</code></pre>
+<hr>
+<h3 id="step-2-adding-morgan-middleware">Step 2: Adding Morgan Middleware</h3>
+<p><strong>Morgan</strong> replaces our custom <code>logger</code> with a more powerful and configurable request logging system.</p>
+<h4 id="updated-indexjs-with-morgan">Updated <code>index.js</code> with Morgan:</h4>
+<pre><code class="language-javascript">// index.js
+require('dotenv').config();
+const express = require('express');
+const rateLimit = require('express-rate-limit');
+const cors = require('cors');
+const helmet = require('helmet');
+const morgan = require('morgan');
+const app = express();
+
+// Middleware: Parse JSON bodies
+app.use(express.json());
+
+// Middleware: Helmet (security headers)
+app.use(helmet());
+
+// Middleware: Morgan (enhanced logging)
+app.use(morgan('combined')); // Use 'combined' format for detailed logs
+
+// Middleware: CORS with dynamic origins
+const corsOptions = {
+  origin: (origin, callback) =&gt; {
+    const allowedOrigins = process.env.ALLOWED_ORIGINS.split(',');
+    if (!origin || allowedOrigins.includes(origin)) {
+      callback(null, true);
+    } else {
+      callback(new Error('Not allowed by CORS'));
+    }
+  },
+  methods: ['GET', 'POST'],
+  allowedHeaders: ['x-api-key', 'Content-Type'],
+  optionsSuccessStatus: 200
+};
+
+// Middleware: Authentication
+const auth = (req, res, next) =&gt; {
+  const apiKey = req.headers['x-api-key'];
+  if (!apiKey || apiKey !== process.env.API_KEY) {
+    const error = new Error('Unauthorized: Invalid or missing API key');
+    error.status = 401;
+    return next(error);
+  }
+  next();
+};
+
+// Middleware: Rate Limiting
+const limiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 100,
+  message: 'Too many requests from this IP, please try again later.'
+});
+app.use(limiter);
+
+// Mount routes
+const userRoutes = require('./routes/user');
+app.use('/users', cors(corsOptions), auth, userRoutes);
+
+// Global Error-Handling Middleware
+app.use((err, req, res, next) =&gt; {
+  console.error(`Error: ${err.message}`);
+  res.status(err.status || 500).json({
+    error: {
+      message: err.message || 'Internal Server Error',
+      status: err.status || 500
+    }
+  });
+});
+
+// Start server
+const port = process.env.PORT || 3000;
+app.listen(port, () =&gt; {
+  console.log(`Server running at http://localhost:${port}`);
+});
+
+module.exports = { auth };
+</code></pre>
+<h4 id="explanation-4">Explanation:</h4>
+<ul>
+<li><strong><code>morgan('combined')</code></strong>: Logs in Apache combined format, including IP, method, URL, status, response time, etc. Example output:
+<pre><code>::1 - - [14/Mar/2025:12:34:56 +0000] &quot;GET /users HTTP/1.1&quot; 200 123 &quot;-&quot; &quot;Postman/10.0&quot;
+</code></pre>
+</li>
+<li><strong>Replacement</strong>: We’ve removed the custom <code>logger</code> middleware since Morgan is more feature-rich.</li>
+<li><strong>Formats</strong>: Other options include <code>'dev'</code> (color-coded, concise) or <code>'tiny'</code> (minimal).</li>
+</ul>
+<h4 id="testing-morgan">Testing Morgan:</h4>
+<ol>
+<li>Start the server:
+<pre><code class="language-bash">node index.js
+</code></pre>
+</li>
+<li>Send requests (e.g., <code>GET http://localhost:3000/users</code> with <code>x-api-key: secret-key</code>).</li>
+<li>Check the console for detailed logs.</li>
+</ol>
+<h4 id="customizing-morgan">Customizing Morgan:</h4>
+<ul>
+<li><p><strong>Custom Format</strong>:</p>
+<pre><code class="language-javascript">app.use(morgan(':method :url :status - :response-time ms'));
+</code></pre>
+<p>Output: <code>GET /users 200 - 5.123 ms</code></p>
+</li>
+<li><p><strong>Logging to File</strong>:</p>
+<pre><code class="language-javascript">const fs = require('fs');
+const path = require('path');
+const accessLogStream = fs.createWriteStream(
+  path.join(__dirname, 'access.log'),
+  { flags: 'a' }
+);
+app.use(morgan('combined', { stream: accessLogStream }));
+</code></pre>
+</li>
+</ul>
+<hr>
+<h3 id="step-3-combining-everything">Step 3: Combining Everything</h3>
+<p>Here’s how the middleware stack works now:</p>
+<ol>
+<li><strong>Helmet</strong>: Sets security headers.</li>
+<li><strong>Morgan</strong>: Logs requests.</li>
+<li><strong>Rate Limiting</strong>: Enforces request limits.</li>
+<li><strong>CORS</strong>: Controls cross-origin access for <code>/users</code>.</li>
+<li><strong>Auth</strong>: Verifies API keys for <code>/users</code>.</li>
+<li><strong>Routes</strong>: Handle logic.</li>
+<li><strong>Error Handler</strong>: Catches errors.</li>
+</ol>
+<h4 id="test-cases">Test Cases:</h4>
+<ul>
+<li><strong>Secure Headers</strong>: Check response headers for <code>X-Frame-Options</code>, etc.</li>
+<li><strong>Logging</strong>: See detailed logs in the console (or file if configured).</li>
+<li><strong>CORS</strong>: Test from allowed (<code>http://localhost:3001</code>) vs. disallowed origins.</li>
+<li><strong>Rate Limit</strong>: Exceed 100 requests in 15 minutes.</li>
+<li><strong>Auth</strong>: Use a wrong API key.</li>
+</ul>
+<hr>
+<h1 id="compression-and-validation">Compression and Validation</h1>
+<h2 id="more-advanced-middleware">More Advanced Middleware:</h2>
+<ol>
+<li><p><strong>Compression</strong> (<code>compression</code>):</p>
+<ul>
+<li>Reduces response size for faster transfers.</li>
+<li><code>npm install compression</code>, then <code>app.use(require('compression')())</code>.</li>
+</ul>
+</li>
+<li><p><strong>Request Validation</strong> (<code>express-validator</code>):</p>
+<ul>
+<li>Validates request bodies (e.g., ensure <code>name</code> is a string).</li>
+<li>Install and use in controllers.</li>
+</ul>
+</li>
+<li><p><strong>Custom Timeout</strong>:</p>
+<pre><code class="language-javascript">const timeout = (req, res, next) =&gt; {
+  req.setTimeout(5000, () =&gt; {
+    const error = new Error('Request timed out');
+    error.status = 408;
+    next(error);
+  });
+  next();
+};
+app.use(timeout);
+</code></pre>
+</li>
+</ol>
+<h4 id="example-with-compression">Example with Compression:</h4>
+<pre><code class="language-javascript">const compression = require('compression');
+app.use(compression()); // Add after express.json()
+</code></pre>
+<hr>
+<p>Let’s take the Express backend even deeper into advanced middleware territory by adding <strong>request validation</strong> with <code>express-validator</code>, <strong>custom response formatting middleware</strong>, and <strong>async error handling</strong> with a custom wrapper. These additions will enhance input safety, standardize API responses, and streamline error handling for async operations. We’ll build on the existing setup with Helmet, Morgan, CORS, rate limiting, and more.</p>
+<hr>
+<h3 id="updated-project-structure-2">Updated Project Structure</h3>
+<p>We’ll install <code>express-validator</code> and update <code>index.js</code> and <code>controllers/user.js</code>. Here’s the structure:</p>
+<pre><code>express-backend/
+├── models/
+│   └── user.js
+├── controllers/
+│   └── user.js          # Updated with validation and async wrapper
+├── routes/
+│   └── user.js
+├── .env
+├── index.js            # Updated with response formatter and async error handling
+├── package.json
+└── node_modules/
+</code></pre>
+<h4 id="step-2">Step:</h4>
+<ol>
+<li>Install <code>express-validator</code>:
+<pre><code class="language-bash">npm install express-validator
+</code></pre>
+</li>
+</ol>
+<hr>
+<h3 id="step-1-request-validation-with-express-validator">Step 1: Request Validation with <code>express-validator</code></h3>
+<p>We’ll validate incoming data for the <code>POST /users</code> and <code>PUT /users/:id</code> routes to ensure <code>name</code> is a string and <code>age</code> is a positive integer.</p>
 <h4 id="updated-controllersuserjs">Updated <code>controllers/user.js</code>:</h4>
 <pre><code class="language-javascript">// controllers/user.js
 const User = require('../models/user');
+const { body, validationResult } = require('express-validator');
+
+// Validation middleware for POST and PUT
+const userValidationRules = [
+  body('name').isString().notEmpty().withMessage('Name must be a non-empty string'),
+  body('age').isInt({ min: 1 }).withMessage('Age must be a positive integer')
+];
 
 // GET all users
 const getAllUsers = (req, res) =&gt; {
@@ -953,28 +1065,43 @@ const getUserById = (req, res, next) =&gt; {
 };
 
 // POST create user
-const createUser = (req, res, next) =&gt; {
-  const { name, age } = req.body;
-  if (!name || !age) {
-    const error = new Error('Name and age are required');
-    error.status = 400;
-    return next(error);
+const createUser = [
+  ...userValidationRules,
+  (req, res, next) =&gt; {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      const error = new Error('Validation failed');
+      error.status = 400;
+      error.details = errors.array();
+      return next(error);
+    }
+    const { name, age } = req.body;
+    const newUser = User.createUser(name, age);
+    res.status(201).json(newUser);
   }
-  const newUser = User.createUser(name, age);
-  res.status(201).json(newUser);
-};
+];
 
 // PUT update user
-const updateUser = (req, res, next) =&gt; {
-  const { name, age } = req.body;
-  const updatedUser = User.updateUser(req.params.id, name, age);
-  if (!updatedUser) {
-    const error = new Error('User not found');
-    error.status = 404;
-    return next(error);
+const updateUser = [
+  ...userValidationRules,
+  (req, res, next) =&gt; {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      const error = new Error('Validation failed');
+      error.status = 400;
+      error.details = errors.array();
+      return next(error);
+    }
+    const { name, age } = req.body;
+    const updatedUser = User.updateUser(req.params.id, name, age);
+    if (!updatedUser) {
+      const error = new Error('User not found');
+      error.status = 404;
+      return next(error);
+    }
+    res.json(updatedUser);
   }
-  res.json(updatedUser);
-};
+];
 
 // DELETE user
 const deleteUser = (req, res, next) =&gt; {
@@ -995,227 +1122,94 @@ module.exports = {
   deleteUser
 };
 </code></pre>
-<h4 id="changes">Changes:</h4>
+<h4 id="explanation-5">Explanation:</h4>
 <ul>
-<li>Added <code>next</code> as a parameter to each function.</li>
-<li>Instead of <code>res.status().send()</code>, we create an <code>Error</code> object with a <code>status</code> property and pass it to <code>next(error)</code>.</li>
+<li><strong><code>express-validator</code></strong>: <code>body()</code> validates fields in <code>req.body</code>.
+<ul>
+<li><code>name</code>: Must be a non-empty string.</li>
+<li><code>age</code>: Must be an integer ≥ 1.</li>
 </ul>
-<hr>
-<h3 id="testing-the-setup">Testing the Setup</h3>
-<ol>
-<li>Start the server:
-<pre><code class="language-bash">node index.js
-</code></pre>
 </li>
-<li>Test with Postman or curl:</li>
-</ol>
-<h4 id="without-api-key">Without API Key:</h4>
+<li><strong><code>validationResult</code></strong>: Checks for errors; if present, we throw a custom error with details.</li>
+<li><strong>Array Syntax</strong>: <code>createUser</code> and <code>updateUser</code> are arrays combining validation middleware with the handler.</li>
+</ul>
+<h4 id="testing-validation">Testing Validation:</h4>
 <ul>
-<li><strong>Request</strong>: <code>GET http://localhost:3000/users</code></li>
-<li><strong>Response</strong>:
+<li><strong>Valid POST</strong>: <code>POST http://localhost:3000/users</code> with <code>{&quot;name&quot;: &quot;Charlie&quot;, &quot;age&quot;: 28}</code>
+<ul>
+<li>Response: <code>201</code> with user data.</li>
+</ul>
+</li>
+<li><strong>Invalid POST</strong>: <code>POST http://localhost:3000/users</code> with <code>{&quot;name&quot;: &quot;&quot;, &quot;age&quot;: -5}</code>
+<ul>
+<li>Response:
 <pre><code class="language-json">{
   &quot;error&quot;: {
-    &quot;message&quot;: &quot;Unauthorized: Invalid or missing API key&quot;,
-    &quot;status&quot;: 401
-  }
-}
-</code></pre>
-</li>
-<li><strong>Console Log</strong>: <code>GET /users - &lt;timestamp&gt;</code>, followed by <code>Error: Unauthorized: Invalid or missing API key</code>.</li>
-</ul>
-<h4 id="with-api-key-valid">With API Key (Valid):</h4>
-<ul>
-<li><strong>Request</strong>: <code>GET http://localhost:3000/users</code>
-<ul>
-<li>Header: <code>x-api-key: secret-key</code></li>
-</ul>
-</li>
-<li><strong>Response</strong>: List of users (e.g., <code>[{&quot;id&quot;:1,&quot;name&quot;:&quot;Alice&quot;,&quot;age&quot;:25}, ...]</code>)</li>
-<li><strong>Console Log</strong>: <code>GET /users - &lt;timestamp&gt;</code>.</li>
-</ul>
-<h4 id="invalid-user-id">Invalid User ID:</h4>
-<ul>
-<li><strong>Request</strong>: <code>GET http://localhost:3000/users/999</code>
-<ul>
-<li>Header: <code>x-api-key: secret-key</code></li>
-</ul>
-</li>
-<li><strong>Response</strong>:
-<pre><code class="language-json">{
-  &quot;error&quot;: {
-    &quot;message&quot;: &quot;User not found&quot;,
-    &quot;status&quot;: 404
-  }
-}
-</code></pre>
-</li>
-<li><strong>Console Log</strong>: <code>GET /users/999 - &lt;timestamp&gt;</code>, followed by <code>Error: User not found</code>.</li>
-</ul>
-<h4 id="missing-data-in-post">Missing Data in POST:</h4>
-<ul>
-<li><strong>Request</strong>: <code>POST http://localhost:3000/users</code>
-<ul>
-<li>Header: <code>x-api-key: secret-key</code></li>
-<li>Body: <code>{&quot;age&quot;: 28}</code> (missing <code>name</code>)</li>
-</ul>
-</li>
-<li><strong>Response</strong>:
-<pre><code class="language-json">{
-  &quot;error&quot;: {
-    &quot;message&quot;: &quot;Name and age are required&quot;,
-    &quot;status&quot;: 400
+    &quot;message&quot;: &quot;Validation failed&quot;,
+    &quot;status&quot;: 400,
+    &quot;details&quot;: [
+      { &quot;msg&quot;: &quot;Name must be a non-empty string&quot;, &quot;param&quot;: &quot;name&quot; },
+      { &quot;msg&quot;: &quot;Age must be a positive integer&quot;, &quot;param&quot;: &quot;age&quot; }
+    ]
   }
 }
 </code></pre>
 </li>
 </ul>
-<hr>
-<h3 id="additional-notes">Additional Notes</h3>
-<ul>
-<li><strong>Middleware Order</strong>: Middleware runs in the order it’s defined. Logging comes first, then auth, then routes, and finally error handling (last).</li>
-<li><strong>Customizing Error Handling</strong>: You could log errors to a file, add stack traces in development, or return different formats based on environment (e.g., <code>NODE_ENV</code>).</li>
-<li><strong>Route-Specific Middleware</strong>: Instead of applying <code>auth</code> to all <code>/users</code> routes, you could add it to specific routes in <code>routes/user.js</code>:
-<pre><code class="language-javascript">router.get('/:id', auth, userController.getUserById);
-</code></pre>
-</li>
-</ul>
-<h4 id="example-with-route-specific-middleware">Example with Route-Specific Middleware:</h4>
-<p>Update <code>routes/user.js</code> to apply <code>auth</code> only to <code>GET /users/:id</code>:</p>
-<pre><code class="language-javascript">// routes/user.js
-const express = require('express');
-const router = express.Router();
-const userController = require('../controllers/user');
-const auth = require('../index').auth; // If exported from index.js
-
-router.get('/', userController.getAllUsers);
-router.get('/:id', auth, userController.getUserById); // Auth only here
-router.post('/', userController.createUser);
-router.put('/:id', userController.updateUser);
-router.delete('/:id', userController.deleteUser);
-
-module.exports = router;
-</code></pre>
-<p>Then export <code>auth</code> from <code>index.js</code>:</p>
-<pre><code class="language-javascript">// index.js (snippet)
-module.exports = { auth }; // Add this before app.listen
-</code></pre>
-<hr>
-<h2 id="https-express-server">HTTPS Express server</h2>
-<p>Here's a complete, runnable HTTPS Express server setup with basic middleware and a test route:</p>
-<pre><code class="language-js">// server.js
-const express = require('express');
-const https = require('https');
-const fs = require('fs');
-const path = require('path');
-
-const app = express();
-const port = 3000;
-
-// Load TLS certificate and key
-const options = {
-  key: fs.readFileSync(path.join(__dirname, 'key.pem')),
-  cert: fs.readFileSync(path.join(__dirname, 'cert.pem'))
-};
-
-// Middleware: Parse JSON bodies
-app.use(express.json());
-
-// Simple logger middleware
-app.use((req, res, next) =&gt; {
-  console.log(`${req.method} ${req.path} - ${new Date().toISOString()}`);
-  next();
-});
-
-// Simple authentication middleware
-app.use((req, res, next) =&gt; {
-  const apiKey = req.headers['x-api-key'];
-  if (apiKey !== 'secret-key') {
-    return res.status(401).json({ error: 'Unauthorized: Invalid or missing API key' });
-  }
-  next();
-});
-
-// Sample route
-app.get('/hello', (req, res) =&gt; {
-  res.json({ message: 'Hello, secure world!' });
-});
-
-// Global error handler
-app.use((err, req, res, next) =&gt; {
-  console.error(`Error: ${err.message}`);
-  res.status(err.status || 500).json({
-    error: {
-      message: err.message || 'Internal Server Error',
-      status: err.status || 500
-    }
-  });
-});
-
-// Start HTTPS server
-https.createServer(options, app).listen(port, () =&gt; {
-  console.log(`Secure server running at https://localhost:${port}`);
-});
-</code></pre>
-<h3 id="-requirements">🛠️ Requirements</h3>
-<ul>
-<li><code>key.pem</code> and <code>cert.pem</code> must be valid TLS files in the same directory.</li>
-<li>Use <code>curl</code> or Postman with header <code>x-api-key: secret-key</code> to test:
-<pre><code class="language-bash">curl -k -H &quot;x-api-key: secret-key&quot; https://localhost:3000/hello
-</code></pre>
 </li>
 </ul>
 <hr>
-<h2 id="dotenv-and-express-rate-limit">dotenv and express-rate-limit</h2>
-<p>Let’s enhance the Express backend by integrating environment variables with <code>dotenv</code> for managing API keys and ports, and adding request rate limiting with <code>express-rate-limit</code> as advanced middleware. This builds on the previous setup with middleware and error handling.</p>
-<hr>
-<h3 id="updated-project-structure-1">Updated Project Structure</h3>
-<p>We’ll add a <code>.env</code> file for environment variables and install <code>express-rate-limit</code>. Here’s the structure:</p>
-<pre><code>express-backend/
-├── models/
-│   └── user.js
-├── controllers/
-│   └── user.js
-├── routes/
-│   └── user.js
-├── .env              # New: Environment variables
-├── index.js          # Updated with dotenv and rate limiting
-├── package.json
-└── node_modules/
-</code></pre>
-<h4 id="steps-1">Steps:</h4>
-<ol>
-<li>Install required packages:
-<pre><code class="language-bash">npm install dotenv express-rate-limit
-</code></pre>
-</li>
-<li>Create a <code>.env</code> file in the root directory.</li>
-</ol>
-<hr>
-<h3 id="step-1-environment-variables-with-dotenv">Step 1: Environment Variables with <code>dotenv</code></h3>
-<p>We’ll move the port and API key into a <code>.env</code> file and load them using <code>dotenv</code>.</p>
-<h4 id="create-env">Create <code>.env</code>:</h4>
-<pre><code class="language-plaintext"># .env
-PORT=3000
-API_KEY=secret-key
-</code></pre>
-<h4 id="update-indexjs">Update <code>index.js</code>:</h4>
+<h3 id="step-2-custom-response-formatting-middleware">Step 2: Custom Response Formatting Middleware</h3>
+<p>Let’s standardize all successful responses with a consistent format (e.g., <code>{ success: true, data: ... }</code>).</p>
+<h4 id="updated-indexjs-2">Updated <code>index.js</code>:</h4>
 <pre><code class="language-javascript">// index.js
-require('dotenv').config(); // Load environment variables
+require('dotenv').config();
 const express = require('express');
 const rateLimit = require('express-rate-limit');
+const cors = require('cors');
+const helmet = require('helmet');
+const morgan = require('morgan');
 const app = express();
 
 // Middleware: Parse JSON bodies
 app.use(express.json());
 
-// Custom Middleware 1: Logging
-const logger = (req, res, next) =&gt; {
-  console.log(`${req.method} ${req.path} - ${new Date().toISOString()}`);
+// Middleware: Helmet (security headers)
+app.use(helmet());
+
+// Middleware: Morgan (enhanced logging)
+app.use(morgan('combined'));
+
+// Middleware: Response Formatter
+const formatResponse = (req, res, next) =&gt; {
+  const originalJson = res.json;
+  res.json = function (data) {
+    return originalJson.call(this, {
+      success: true,
+      data: data || null,
+      timestamp: new Date().toISOString()
+    });
+  };
   next();
 };
-app.use(logger);
+app.use(formatResponse);
 
-// Custom Middleware 2: Simple Authentication
+// Middleware: CORS with dynamic origins
+const corsOptions = {
+  origin: (origin, callback) =&gt; {
+    const allowedOrigins = process.env.ALLOWED_ORIGINS.split(',');
+    if (!origin || allowedOrigins.includes(origin)) {
+      callback(null, true);
+    } else {
+      callback(new Error('Not allowed by CORS'));
+    }
+  },
+  methods: ['GET', 'POST'],
+  allowedHeaders: ['x-api-key', 'Content-Type'],
+  optionsSuccessStatus: 200
+};
+
+// Middleware: Authentication
 const auth = (req, res, next) =&gt; {
   const apiKey = req.headers['x-api-key'];
   if (!apiKey || apiKey !== process.env.API_KEY) {
@@ -1226,239 +1220,182 @@ const auth = (req, res, next) =&gt; {
   next();
 };
 
-// Advanced Middleware: Rate Limiting
+// Middleware: Rate Limiting
 const limiter = rateLimit({
-  windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 100, // Limit each IP to 100 requests per windowMs
+  windowMs: 15 * 60 * 1000,
+  max: 100,
   message: 'Too many requests from this IP, please try again later.'
 });
-app.use(limiter); // Apply globally (or move to specific routes)
+app.use(limiter);
 
-// Mount routes with auth middleware
+// Mount routes
 const userRoutes = require('./routes/user');
-app.use('/users', auth, userRoutes);
+app.use('/users', cors(corsOptions), auth, userRoutes);
 
 // Global Error-Handling Middleware
 app.use((err, req, res, next) =&gt; {
   console.error(`Error: ${err.message}`);
   res.status(err.status || 500).json({
+    success: false,
     error: {
       message: err.message || 'Internal Server Error',
-      status: err.status || 500
-    }
+      status: err.status || 500,
+      details: err.details || null
+    },
+    timestamp: new Date().toISOString()
   });
 });
 
 // Start server
-const port = process.env.PORT || 3000; // Fallback to 3000 if PORT not set
+const port = process.env.PORT || 3000;
 app.listen(port, () =&gt; {
   console.log(`Server running at http://localhost:${port}`);
 });
 
-module.exports = { auth }; // Export auth if used in routes
+module.exports = { auth };
 </code></pre>
-<h4 id="explanation-9">Explanation:</h4>
+<h4 id="explanation-6">Explanation:</h4>
 <ul>
-<li><strong><code>dotenv</code></strong>: <code>require('dotenv').config()</code> loads variables from <code>.env</code> into <code>process.env</code>.</li>
-<li><strong><code>process.env.PORT</code></strong>: Replaces the hardcoded <code>3000</code>.</li>
-<li><strong><code>process.env.API_KEY</code></strong>: Replaces the hardcoded <code>'secret-key'</code> in the auth middleware.</li>
-<li><strong>Security</strong>: Never commit <code>.env</code> to version control (add it to <code>.gitignore</code>).</li>
+<li><strong><code>formatResponse</code></strong>: Overrides <code>res.json</code> to wrap successful responses in a consistent structure.</li>
+<li><strong>Error Handler</strong>: Updated to match with <code>success: false</code> and include <code>details</code> for validation errors.</li>
 </ul>
-<hr>
-<h3 id="step-2-adding-rate-limiting-with-express-rate-limit">Step 2: Adding Rate Limiting with <code>express-rate-limit</code></h3>
-<p>The <code>limiter</code> middleware restricts each IP to 100 requests every 15 minutes. If exceeded, it returns a custom message.</p>
-<h4 id="key-options-in-ratelimit">Key Options in <code>rateLimit</code>:</h4>
+<h4 id="testing-response-format">Testing Response Format:</h4>
 <ul>
-<li><code>windowMs</code>: Time window in milliseconds (15 minutes = 15 * 60 * 1000).</li>
-<li><code>max</code>: Maximum requests allowed per IP in that window.</li>
-<li><code>message</code>: Response when the limit is exceeded (can be a string or JSON).</li>
-</ul>
-<h4 id="testing-rate-limiting">Testing Rate Limiting:</h4>
-<ol>
-<li>Start the server:
-<pre><code class="language-bash">node index.js
+<li><strong>GET /users</strong>:
+<ul>
+<li>Response:
+<pre><code class="language-json">{
+  &quot;success&quot;: true,
+  &quot;data&quot;: [{&quot;id&quot;: 1, &quot;name&quot;: &quot;Alice&quot;, &quot;age&quot;: 25}, ...],
+  &quot;timestamp&quot;: &quot;2025-03-14T12:34:56.789Z&quot;
+}
 </code></pre>
 </li>
-<li>Send rapid requests (e.g., using a script or Postman):
-<ul>
-<li><strong>Request</strong>: <code>GET http://localhost:3000/users</code>
-<ul>
-<li>Header: <code>x-api-key: secret-key</code></li>
 </ul>
 </li>
-<li>After 100 requests within 15 minutes from the same IP, you’ll get:
-<pre><code>Too many requests from this IP, please try again later.
-</code></pre>
-</li>
-<li>The console will still log each request due to the <code>logger</code> middleware.</li>
-</ul>
-</li>
-</ol>
-<h4 id="customizing-rate-limiting">Customizing Rate Limiting:</h4>
+<li><strong>POST /users</strong> (invalid):
 <ul>
-<li><strong>Route-Specific Limiting</strong>: Apply it only to <code>/users</code> by moving <code>limiter</code>:
-<pre><code class="language-javascript">app.use('/users', limiter, auth, userRoutes);
+<li>Response:
+<pre><code class="language-json">{
+  &quot;success&quot;: false,
+  &quot;error&quot;: {
+    &quot;message&quot;: &quot;Validation failed&quot;,
+    &quot;status&quot;: 400,
+    &quot;details&quot;: [{ &quot;msg&quot;: &quot;Name must be a non-empty string&quot;, &quot;param&quot;: &quot;name&quot; }]
+  },
+  &quot;timestamp&quot;: &quot;2025-03-14T12:34:56.789Z&quot;
+}
 </code></pre>
 </li>
-<li><strong>JSON Response</strong>: Change <code>message</code> to a JSON object:
-<pre><code class="language-javascript">const limiter = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  max: 100,
-  message: { error: 'Rate limit exceeded', retryAfter: '15 minutes' }
-});
-</code></pre>
+</ul>
 </li>
 </ul>
 <hr>
-<h3 id="step-3-ensuring-everything-works-together">Step 3: Ensuring Everything Works Together</h3>
-<p>The existing <code>routes/user.js</code>, <code>controllers/user.js</code>, and <code>models/user.js</code> files remain unchanged from the previous setup. Here’s how it all ties together:</p>
-<ul>
-<li><strong>Environment Variables</strong>: <code>PORT</code> and <code>API_KEY</code> are now configurable via <code>.env</code>.</li>
-<li><strong>Middleware Stack</strong>: Requests pass through:
-<ol>
-<li><code>logger</code> (logs every request).</li>
-<li><code>limiter</code> (checks rate limits).</li>
-<li><code>auth</code> (verifies API key for <code>/users</code> routes).</li>
-<li>Route handlers (in <code>user.js</code>).</li>
-<li>Error handler (catches any issues).</li>
-</ol>
-</li>
-</ul>
-<h4 id="test-cases">Test Cases:</h4>
-<ol>
-<li><p><strong>Valid Request</strong>:</p>
-<ul>
-<li><code>GET http://localhost:3000/users</code></li>
-<li>Header: <code>x-api-key: secret-key</code></li>
-<li>Response: List of users.</li>
-<li>Console: <code>GET /users - &lt;timestamp&gt;</code>.</li>
-</ul>
-</li>
-<li><p><strong>Invalid API Key</strong>:</p>
-<ul>
-<li><code>GET http://localhost:3000/users</code></li>
-<li>Header: <code>x-api-key: wrong-key</code></li>
-<li>Response: <code>{&quot;error&quot;:{&quot;message&quot;:&quot;Unauthorized: Invalid or missing API key&quot;,&quot;status&quot;:401}}</code>.</li>
-</ul>
-</li>
-<li><p><strong>Rate Limit Exceeded</strong>:</p>
-<ul>
-<li>After 100+ requests: <code>&quot;Too many requests from this IP, please try again later.&quot;</code>.</li>
-</ul>
-</li>
-<li><p><strong>Error from Controller</strong>:</p>
-<ul>
-<li><code>GET http://localhost:3000/users/999</code></li>
-<li>Header: <code>x-api-key: secret-key</code></li>
-<li>Response: <code>{&quot;error&quot;:{&quot;message&quot;:&quot;User not found&quot;,&quot;status&quot;:404}}</code>.</li>
-</ul>
-</li>
-</ol>
-<hr>
-<h3 id="additional-notes-1">Additional Notes</h3>
-<ul>
-<li><strong><code>.gitignore</code></strong>: Add <code>.env</code> to prevent committing sensitive data:
-<pre><code class="language-plaintext">node_modules/
-.env
+<h3 id="step-3-async-error-handling-with-a-wrapper">Step 3: Async Error Handling with a Wrapper</h3>
+<p>For future-proofing (e.g., database calls), let’s add an async wrapper to handle promise rejections automatically.</p>
+<h4 id="add-to-indexjs">Add to <code>index.js</code>:</h4>
+<pre><code class="language-javascript">// index.js (add before routes)
+const asyncHandler = (fn) =&gt; (req, res, next) =&gt;
+  Promise.resolve(fn(req, res, next)).catch(next);
 </code></pre>
-</li>
-<li><strong>Scaling Rate Limits</strong>: Adjust <code>max</code> and <code>windowMs</code> based on your app’s needs (e.g., 5 requests per minute for testing: <code>windowMs: 60 * 1000, max: 5</code>).</li>
-<li><strong>Production</strong>: Use a reverse proxy (e.g., Nginx) for additional rate limiting or load balancing.</li>
-</ul>
-<p>Here’s a complete, runnable Express server that combines:</p>
-<ul>
-<li>✅ <strong>HTTPS encryption</strong> using <code>.pem</code> files</li>
-<li>✅ <strong>Environment variable management</strong> using <code>dotenv</code></li>
-<li>✅ <strong>Rate limiting</strong> using <code>express-rate-limit</code></li>
-<li>✅ <strong>Basic authentication</strong> using an API key stored in <code>.env</code></li>
-</ul>
-<hr>
-<h3 id="-file-structure">📁 File Structure</h3>
-<pre><code>project/
-├── .env
-├── key.pem
-├── cert.pem
-└── server.js
-</code></pre>
-<hr>
-<h3 id="-env">📄 <code>.env</code></h3>
-<pre><code class="language-env">PORT=3000
-API_KEY=secret-key
-</code></pre>
-<hr>
-<h3 id="-keypem-and-certpem">🔐 <code>key.pem</code> and <code>cert.pem</code></h3>
-<p>Generate self-signed certificates for local testing:</p>
-<pre><code class="language-bash">openssl req -nodes -new -x509 -keyout key.pem -out cert.pem
-</code></pre>
-<hr>
-<h3 id="-serverjs">🚀 <code>server.js</code></h3>
-<pre><code class="language-js">// server.js
-require('dotenv').config();
-const express = require('express');
-const https = require('https');
-const fs = require('fs');
-const rateLimit = require('express-rate-limit');
-const path = require('path');
+<h4 id="update-controllersuserjs-with-async">Update <code>controllers/user.js</code> with Async:</h4>
+<pre><code class="language-javascript">// controllers/user.js
+const User = require('../models/user');
+const { body, validationResult } = require('express-validator');
+const asyncHandler = require('../index').asyncHandler; // Export from index.js
 
-const app = express();
-const port = process.env.PORT || 3000;
+const userValidationRules = [
+  body('name').isString().notEmpty().withMessage('Name must be a non-empty string'),
+  body('age').isInt({ min: 1 }).withMessage('Age must be a positive integer')
+];
 
-// TLS options
-const options = {
-  key: fs.readFileSync(path.join(__dirname, 'key.pem')),
-  cert: fs.readFileSync(path.join(__dirname, 'cert.pem'))
+// Simulate async model methods (for demonstration)
+const UserAsync = {
+  getAllUsers: async () =&gt; User.getAllUsers(),
+  getUserById: async (id) =&gt; User.getUserById(id),
+  createUser: async (name, age) =&gt; User.createUser(name, age),
+  updateUser: async (id, name, age) =&gt; User.updateUser(id, name, age),
+  deleteUser: async (id) =&gt; User.deleteUser(id)
 };
 
-// Middleware: JSON parser
-app.use(express.json());
-
-// Middleware: Rate limiter
-const limiter = rateLimit({
-  windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 100, // limit each IP to 100 requests
-});
-app.use(limiter);
-
-// Middleware: Logger
-app.use((req, res, next) =&gt; {
-  console.log(`${req.method} ${req.path} - ${new Date().toISOString()}`);
-  next();
+// GET all users
+const getAllUsers = asyncHandler(async (req, res) =&gt; {
+  const users = await UserAsync.getAllUsers();
+  res.json(users);
 });
 
-// Middleware: API key authentication
-app.use((req, res, next) =&gt; {
-  const apiKey = req.headers['x-api-key'];
-  if (apiKey !== process.env.API_KEY) {
-    return res.status(401).json({ error: 'Unauthorized: Invalid or missing API key' });
-  }
-  next();
+// GET user by ID
+const getUserById = asyncHandler(async (req, res) =&gt; {
+  const user = await UserAsync.getUserById(req.params.id);
+  if (!user) throw Object.assign(new Error('User not found'), { status: 404 });
+  res.json(user);
 });
 
-// Sample route
-app.get('/hello', (req, res) =&gt; {
-  res.json({ message: 'Hello, secure world!' });
-});
-
-// Global error handler
-app.use((err, req, res, next) =&gt; {
-  console.error(`Error: ${err.message}`);
-  res.status(err.status || 500).json({
-    error: {
-      message: err.message || 'Internal Server Error',
-      status: err.status || 500
+// POST create user
+const createUser = [
+  ...userValidationRules,
+  asyncHandler(async (req, res) =&gt; {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      throw Object.assign(new Error('Validation failed'), { status: 400, details: errors.array() });
     }
-  });
+    const { name, age } = req.body;
+    const newUser = await UserAsync.createUser(name, age);
+    res.status(201).json(newUser);
+  })
+];
+
+// PUT update user
+const updateUser = [
+  ...userValidationRules,
+  asyncHandler(async (req, res) =&gt; {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      throw Object.assign(new Error('Validation failed'), { status: 400, details: errors.array() });
+    }
+    const { name, age } = req.body;
+    const updatedUser = await UserAsync.updateUser(req.params.id, name, age);
+    if (!updatedUser) throw Object.assign(new Error('User not found'), { status: 404 });
+    res.json(updatedUser);
+  })
+];
+
+// DELETE user
+const deleteUser = asyncHandler(async (req, res) =&gt; {
+  const success = await UserAsync.deleteUser(req.params.id);
+  if (!success) throw Object.assign(new Error('User not found'), { status: 404 });
+  res.status(204).send();
 });
 
-// Start HTTPS server
-https.createServer(options, app).listen(port, () =&gt; {
-  console.log(`Secure server running at https://localhost:${port}`);
-});
+module.exports = {
+  getAllUsers,
+  getUserById,
+  createUser,
+  updateUser,
+  deleteUser
+};
 </code></pre>
+<h4 id="update-indexjs-to-export-asynchandler">Update <code>index.js</code> to Export <code>asyncHandler</code>:</h4>
+<pre><code class="language-javascript">// index.js (end of file)
+module.exports = { auth, asyncHandler };
+</code></pre>
+<h4 id="explanation-7">Explanation:</h4>
+<ul>
+<li><strong><code>asyncHandler</code></strong>: Wraps async functions, catching promise rejections and passing them to the error handler.</li>
+<li><strong>Error Throwing</strong>: Uses <code>throw</code> with <code>Object.assign</code> to attach status and details.</li>
+<li><strong>Simulated Async</strong>: <code>UserAsync</code> mimics async model methods (replace with real DB calls later).</li>
+</ul>
+<h4 id="testing-async">Testing Async:</h4>
+<ul>
+<li>Works the same as before, but now handles async errors gracefully. Add a failing async method to test:
+<pre><code class="language-javascript">UserAsync.getAllUsers = async () =&gt; { throw new Error('Database down'); };
+</code></pre>
+<ul>
+<li>Response: <code>{&quot;success&quot;: false, &quot;error&quot;: {&quot;message&quot;: &quot;Database down&quot;, &quot;status&quot;: 500}, ...}</code></li>
+</ul>
+</li>
+</ul>
 <hr>
-<h3 id="-test-it">🧪 Test It</h3>
-<pre><code class="language-bash">curl -k -H &quot;x-api-key: secret-key&quot; https://localhost:3000/hello
-</code></pre>
 
     <!-- End Markdown Monster Content -->
 </div>

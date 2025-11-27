@@ -431,138 +431,175 @@ xref {
 <div id="MainContent">
     <!-- Markdown Monster Content -->
     <div dir="rtl">
-<h2 id="-سیستم-api-امن-با-میانافزارهای-express">🎓 <strong>سیستم API امن با میان‌افزارهای Express</strong></h2>
-<h3 id="-معرفی-پروژه">🔍 معرفی پروژه</h3>
-<p>در این پروژه، شما یک <strong>سامانه‌ی امن و ماژولار برای API</strong> با استفاده از <strong>Express.js</strong> طراحی می‌کنید.
-هدف، تمرین و تسلط بر مفاهیم معماری واقعی بک‌اند است، شامل:</p>
-<ul>
-<li>طراحی ساختار پروژه به روش <strong>MVC</strong></li>
-<li>استفاده از <strong>میان‌افزارها (middlewares)</strong> در لایه‌های مختلف</li>
-<li>مدیریت پیکربندی با <strong>متغیرهای محیطی (.env)</strong></li>
-<li>پیاده‌سازی <strong>احراز هویت (Authentication)</strong> و <strong>محدودسازی درخواست‌ها (Rate Limiting)</strong></li>
-<li>راه‌اندازی <strong>سرور امن HTTPS</strong></li>
-<li>مدیریت خطاها به صورت سراسری و استاندارد</li>
-</ul>
+<h2 id="-فاز-دوم-پروژه-نهایی-میانافزارهای-پیشرفته-در-express">🎓 فاز دوم پروژه نهایی: <strong>میان‌افزارهای پیشرفته در Express</strong></h2>
+<h3 id="-معرفی">🔍 معرفی</h3>
+<p>در فاز اول، شما یک API کامل و امن بر پایه‌ی Express ساختید که شامل ساختار MVC، میان‌افزارهای پایه (ثبت لاگ، احراز هویت، rate-limit، و مدیریت خطا) بود.
+در فاز دوم، باید این سامانه را <strong>به سطح تولید (Production Level)</strong> ارتقاء دهید. این کار با استفاده از میان‌افزارهای حرفه‌ای مثل <strong>CORS، Helmet، Morgan، Compression</strong> و <strong>Express Validator</strong> انجام می‌شود.</p>
 <hr>
-<h3 id="-اهداف-یادگیری">🎯 اهداف یادگیری</h3>
-<p>با انجام این پروژه، دانشجو باید بتواند:</p>
+<h3 id="-اهداف-فاز-دوم">🎯 اهداف فاز دوم</h3>
+<p>دانشجو باید بتواند:</p>
 <ol>
-<li>مفهوم و زنجیره‌ی اجرای <strong>میان‌افزارها</strong> در Express را درک کند.</li>
-<li>پروژه را بر اساس الگوی <strong>MVC (Model–View–Controller)</strong> سازمان‌دهی کند.</li>
-<li>از فایل <strong><code>.env</code></strong> برای پنهان‌سازی اطلاعات حساس مانند کلید API و شماره پورت استفاده کند.</li>
-<li>میان‌افزارهای امنیتی شامل <strong>Rate Limiting</strong> و <strong>Authentication</strong> را پیاده‌سازی کند.</li>
-<li>خطاها را به کمک یک <strong>Error Handler سراسری</strong> مدیریت نماید.</li>
-<li>سرور را با <strong>گواهی TLS (HTTPS)</strong> راه‌اندازی کند.</li>
+<li>با مفهوم <strong>CORS (Cross-Origin Resource Sharing)</strong> و کنترل سطح دسترسی دامنه‌ها آشنا شود.</li>
+<li>امنیت اپلیکیشن را با استفاده از <strong>Helmet</strong> افزایش دهد.</li>
+<li>گزارش‌گیری حرفه‌ای درخواست‌ها را با <strong>Morgan</strong> پیاده‌سازی کند.</li>
+<li>داده‌های ورودی کاربر را با <strong>express-validator</strong> اعتبارسنجی کند.</li>
+<li>پاسخ‌های خروجی را با یک <strong>قالب یکپارچه و استاندارد</strong> فرمت‌بندی نماید.</li>
+<li>از <strong>Middlewareهای فشرده‌سازی (compression)</strong> و <strong>Timeout</strong> برای بهینه‌سازی عملکرد استفاده کند.</li>
+<li>خطاهای Async را با یک <strong>wrapper اختصاصی</strong> مدیریت کند.</li>
 </ol>
 <hr>
-<h3 id="-ابزارها-و-فناوریهای-مورد-نیاز">⚙️ ابزارها و فناوری‌های مورد نیاز</h3>
-<ul>
-<li><p><strong>Node.js</strong> (نسخه ۱۶ یا بالاتر)</p>
-</li>
-<li><p><strong>Express.js</strong></p>
-</li>
-<li><p>کتابخانه‌های:</p>
-<ul>
-<li><code>dotenv</code> (برای متغیرهای محیطی)</li>
-<li><code>express-rate-limit</code> (برای محدودسازی درخواست‌ها)</li>
-</ul>
-</li>
-<li><p>تولید گواهی SSL با OpenSSL</p>
-</li>
-<li><p>ابزار <strong>Postman</strong> یا <strong>curl</strong> برای آزمایش API</p>
-</li>
-</ul>
+<h3 id="-ابزارها-و-وابستگیهای-جدید">⚙️ ابزارها و وابستگی‌های جدید</h3>
+<p>در کنار کتابخانه‌های قبلی، کتابخانه‌های زیر را نصب کنید:</p>
+<pre><code class="language-bash">npm install cors helmet morgan compression express-validator
+</code></pre>
 <hr>
-<h3 id="-ساختار-پیشنهادی-پوشهها">🗂 ساختار پیشنهادی پوشه‌ها</h3>
+<h3 id="-ساختار-پروژه-در-فاز-دوم">🗂 ساختار پروژه در فاز دوم</h3>
 <pre><code>express-capstone/
 ├── models/
 │   └── user.js
 ├── controllers/
-│   └── user.js
+│   └── user.js         # شامل اعتبارسنجی و async handler
 ├── routes/
 │   └── user.js
 ├── middleware/
-│   ├── logger.js
 │   ├── auth.js
-│   └── errorHandler.js
-├── .env
-├── key.pem
-├── cert.pem
-├── package.json
-└── index.js
+│   ├── errorHandler.js
+│   ├── logger.js
+│   └── formatResponse.js
+├── .env                # شامل PORT، API_KEY، ALLOWED_ORIGINS
+├── index.js            # به‌روزرسانی شده با CORS، Helmet، Morgan و Validation
+└── package.json
 </code></pre>
 <hr>
-<h3 id="-مراحل-انجام-پروژه">🧩 مراحل انجام پروژه</h3>
-<h4 id="مرحله-۱-ساخت-سرور-پایه-و-مسیرهای-اولیه"><strong>مرحله ۱: ساخت سرور پایه و مسیرهای اولیه</strong></h4>
+<h3 id="-مراحل-اجرای-فاز-دوم">🧩 مراحل اجرای فاز دوم</h3>
+<h4 id="-مرحله-۱-افزودن-cors">🔸 مرحله ۱: افزودن CORS</h4>
 <ul>
-<li>ایجاد یک سرور ساده با Express</li>
-<li>طراحی مسیرهای CRUD برای <code>/users</code></li>
-<li>استفاده از یک آرایه‌ی درون‌حافظه‌ای به‌عنوان پایگاه داده موقت</li>
+<li>نصب بسته‌ی <code>cors</code></li>
+<li>اجازه‌ی دسترسی به منبع خاص (مثلاً فقط <code>http://localhost:3001</code>)</li>
+<li>افزودن کنترل داینامیک دامنه‌ها از طریق <code>.env</code></li>
 </ul>
-<h4 id="مرحله-۲-بازطراحی-با-ساختار-mvc"><strong>مرحله ۲: بازطراحی با ساختار MVC</strong></h4>
+<pre><code class="language-env">ALLOWED_ORIGINS=http://localhost:3001,http://example.com
+</code></pre>
+<hr>
+<h4 id="-مرحله-۲-افزودن-helmet-و-morgan">🔸 مرحله ۲: افزودن Helmet و Morgan</h4>
 <ul>
-<li><p>انتقال منطق کد به پوشه‌های جداگانه:</p>
-<ul>
-<li><code>models/user.js</code>: عملیات داده</li>
-<li><code>controllers/user.js</code>: پردازش درخواست‌ها</li>
-<li><code>routes/user.js</code>: نگاشت مسیرها به کنترلر</li>
-</ul>
-</li>
-</ul>
-<h4 id="مرحله-۳-افزودن-میانافزارها"><strong>مرحله ۳: افزودن میان‌افزارها</strong></h4>
-<ul>
-<li>ایجاد میان‌افزار <strong>logger</strong> برای ثبت درخواست‌ها در کنسول</li>
-<li>ایجاد میان‌افزار <strong>auth</strong> برای بررسی کلید API از هدر <code>x-api-key</code></li>
-<li>ایجاد میان‌افزار <strong>errorHandler</strong> برای پاسخ استاندارد به خطاها</li>
-</ul>
-<h4 id="مرحله-۴-افزودن-امنیت-و-متغیرهای-محیطی"><strong>مرحله ۴: افزودن امنیت و متغیرهای محیطی</strong></h4>
-<ul>
-<li>نصب و استفاده از <strong>dotenv</strong> برای تعریف پورت و کلید API در <code>.env</code></li>
-<li>افزودن <strong>rate limiting</strong> برای محدودسازی درخواست‌ها</li>
-<li>فعال‌سازی <strong>HTTPS</strong> با استفاده از گواهی‌های <code>key.pem</code> و <code>cert.pem</code></li>
-</ul>
-<h4 id="مرحله-۵-آزمایش-و-ارزیابی"><strong>مرحله ۵: آزمایش و ارزیابی</strong></h4>
-<ul>
-<li><p>آزمایش تمامی مسیرها (<code>GET</code>, <code>POST</code>, <code>PUT</code>, <code>DELETE</code>)</p>
-</li>
-<li><p>بررسی پاسخ‌ها در حالت‌های:</p>
-<ul>
-<li>بدون کلید API (باید خطای 401 بدهد)</li>
-<li>بیش از حد درخواست (باید خطای rate limit بدهد)</li>
-<li>شناسه‌ی کاربر اشتباه (باید خطای 404 بدهد)</li>
-<li>اتصال موفق HTTPS</li>
-</ul>
-</li>
+<li><strong>Helmet</strong>: اضافه کردن هدرهای امنیتی برای جلوگیری از حملات XSS، Clickjacking و Sniffing.</li>
+<li><strong>Morgan</strong>: جایگزینی سیستم ثبت لاگ ساده با لاگ استاندارد در قالب‌های Apache (یا ذخیره در فایل access.log).</li>
 </ul>
 <hr>
-<h3 id="-تحویل-پروژه-deliverables">📄 تحویل پروژه (Deliverables)</h3>
+<h4 id="-مرحله-۳-فشردهسازی-compression">🔸 مرحله ۳: فشرده‌سازی (Compression)</h4>
+<p>افزودن:</p>
+<pre><code class="language-javascript">const compression = require('compression');
+app.use(compression());
+</code></pre>
+<p>برای کاهش حجم پاسخ‌ها و افزایش سرعت ارسال.</p>
+<hr>
+<h4 id="-مرحله-۴-اعتبارسنجی-دادهها-با-express-validator">🔸 مرحله ۴: اعتبارسنجی داده‌ها با <code>express-validator</code></h4>
+<ul>
+<li>بررسی صحت <code>name</code> و <code>age</code> در درخواست‌های <code>POST</code> و <code>PUT</code></li>
+<li>بازگرداندن پیام خطا با جزئیات در قالب JSON استاندارد</li>
+<li>جلوگیری از داده‌های نامعتبر یا حملات تزریقی (Injection)</li>
+</ul>
+<p>نمونه‌ی پیام خطا:</p>
+<pre><code class="language-json">{
+  &quot;success&quot;: false,
+  &quot;error&quot;: {
+    &quot;message&quot;: &quot;Validation failed&quot;,
+    &quot;status&quot;: 400,
+    &quot;details&quot;: [
+      { &quot;msg&quot;: &quot;Name must be a non-empty string&quot; },
+      { &quot;msg&quot;: &quot;Age must be a positive integer&quot; }
+    ]
+  }
+}
+</code></pre>
+<hr>
+<h4 id="-مرحله-۵-قالببندی-استاندارد-پاسخها">🔸 مرحله ۵: قالب‌بندی استاندارد پاسخ‌ها</h4>
+<ul>
+<li>ایجاد میان‌افزار <code>formatResponse</code> برای تغییر خروجی تمام پاسخ‌ها به فرم یکسان:</li>
+</ul>
+<pre><code class="language-json">{
+  &quot;success&quot;: true,
+  &quot;data&quot;: {...},
+  &quot;timestamp&quot;: &quot;2025-11-09T12:45:00Z&quot;
+}
+</code></pre>
+<hr>
+<h4 id="-مرحله-۶-مدیریت-خطاهای-async">🔸 مرحله ۶: مدیریت خطاهای Async</h4>
+<ul>
+<li>تعریف <code>asyncHandler</code> برای پوشش Promise rejection بدون استفاده از try/catch در هر تابع.</li>
+<li>اتصال آن به تمام کنترلرهای async برای مدیریت تمیز خطاها.</li>
+</ul>
+<hr>
+<h3 id="-لایههای-امنیتی-نهایی">🔒 لایه‌های امنیتی نهایی</h3>
 <ol>
-<li><p><strong>پوشه‌ی کامل پروژه‌ی اجرایی Express</strong></p>
+<li><strong>Helmet:</strong> جلوگیری از سوءاستفاده‌های مبتنی بر مرورگر.</li>
+<li><strong>Rate Limit:</strong> محدودسازی تعداد درخواست‌ها در بازه‌ی زمانی مشخص.</li>
+<li><strong>CORS:</strong> جلوگیری از دسترسی دامنه‌های غیرمجاز.</li>
+<li><strong>Auth:</strong> بررسی کلید API در Header.</li>
+<li><strong>HTTPS (اختیاری):</strong> استفاده از گواهی SSL برای رمزنگاری ارتباطات.</li>
+</ol>
+<hr>
+<h3 id="-تست-نهایی">🧪 تست نهایی</h3>
+<table>
+<thead>
+<tr>
+<th>تست</th>
+<th>ورودی</th>
+<th>انتظار خروجی</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>درخواست بدون API Key</td>
+<td>Header خالی</td>
+<td>خطای 401 Unauthorized</td>
+</tr>
+<tr>
+<td>درخواست از دامنه غیرمجاز</td>
+<td>origin متفاوت</td>
+<td>خطای CORS در مرورگر</td>
+</tr>
+<tr>
+<td>داده‌ی نامعتبر در POST</td>
+<td><code>{&quot;name&quot;: &quot;&quot;, &quot;age&quot;: -2}</code></td>
+<td>پیام Validation Failed</td>
+</tr>
+<tr>
+<td>بیش از 100 درخواست در 15 دقیقه</td>
+<td>تکرار زیاد</td>
+<td>خطای Rate Limit</td>
+</tr>
+<tr>
+<td>درخواست موفق با داده درست</td>
+<td><code>{&quot;name&quot;: &quot;Ali&quot;, &quot;age&quot;: 25}</code></td>
+<td>داده در قالب استاندارد JSON</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h3 id="-خروجی-و-تحویل-نهایی-deliverables">📄 خروجی و تحویل نهایی (Deliverables)</h3>
+<ol>
+<li><p><strong>کد کامل پروژه (فاز دوم)</strong></p>
 </li>
-<li><p><strong>گزارش پروژه (در قالب Word یا PDF)</strong> شامل:</p>
+<li><p><strong>گزارش تحلیلی</strong> شامل:</p>
 <ul>
-<li>نمودار ساختار پروژه (MVC + زنجیره‌ی میان‌افزارها)</li>
-<li>توضیح عملکرد هر میان‌افزار</li>
-<li>ساختار فایل <code>.env</code></li>
-<li>نمونه‌ی خروجی درخواست‌ها با Postman یا curl</li>
+<li>توضیح هر میان‌افزار و نقش آن</li>
+<li>دیاگرام جریان درخواست‌ها (Request Flow)</li>
+<li>نمونه لاگ‌های تولیدی توسط Morgan</li>
+<li>پاسخ‌ها و خطاهای تستی</li>
 </ul>
 </li>
-<li><p><strong>ارائه‌ی کوتاه (۵ تا ۱۰ اسلاید)</strong> شامل:</p>
-<ul>
-<li>هدف پروژه</li>
-<li>ساختار سیستم</li>
-<li>روند عبور درخواست‌ها از میان‌افزارها</li>
-<li>نمایش خروجی امنیت و محدودسازی</li>
-</ul>
+<li><p><strong>ارائه‌ی کوتاه (۵–۱۰ اسلاید)</strong> درباره امنیت، CORS و Validation</p>
 </li>
 </ol>
 <hr>
-<h3 id="-پیشنهاد-برای-نمرهی-ممتاز">💡 پیشنهاد برای نمره‌ی ممتاز</h3>
+<h3 id="-پیشنهاد-برای-امتیاز-ویژه">💡 پیشنهاد برای امتیاز ویژه</h3>
 <ul>
-<li>اتصال پروژه به پایگاه داده واقعی (MongoDB یا SQLite)</li>
-<li>جایگزینی احراز هویت با <strong>JWT Token</strong></li>
-<li>طراحی rate limit مخصوص هر مسیر</li>
-<li>اجرای پروژه در محیط Docker</li>
+<li>اتصال واقعی به دیتابیس MongoDB</li>
+<li>پیاده‌سازی JWT به‌جای API Key</li>
+<li>ذخیره‌ی لاگ‌ها در فایل و ارسال به Elasticsearch یا Grafana</li>
+<li>Dockerize کردن کل سیستم</li>
 </ul>
 <hr>
 

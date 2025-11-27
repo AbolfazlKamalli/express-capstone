@@ -1,46 +1,78 @@
-const userModel = require('../models/user');
+const userModel = require("../models/user");
+const asyncHandler = require("../utils/asyncHandler");
+const AppError = require("../utils/AppError");
 
-const getAllUsers = (req, res) => {
-    const users = userModel.getAll();
-    res.json(users);
-};
+/**
+ * Get all users
+ * @route GET /users
+ */
+const getAllUsers = asyncHandler(async (req, res) => {
+  const users = userModel.getAll();
+  res.json(users);
+});
 
-const getUserById = (req, res) => {
-    const id = parseInt(req.params.id);
-    const user = userModel.getById(id);
-    if (!user) return res.status(404).json({ message: 'User not found' });
-    res.json(user);
-};
+/**
+ * Get user by ID
+ * @route GET /users/:id
+ */
+const getUserById = asyncHandler(async (req, res, next) => {
+  const id = parseInt(req.params.id);
+  const user = userModel.getById(id);
 
-const createUser = (req, res) => {
-    if (!req.body.name || !req.body.email) {
-        return res.status(400).json({ message: 'Name and email are required' });
-    }
-    const newUser = userModel.create({
-        name: req.body.name,
-        email: req.body.email
-    });
-    res.status(201).json(newUser);
-};
+  if (!user) {
+    return next(new AppError("User not found", 404));
+  }
 
-const updateUser = (req, res) => {
-    const id = parseInt(req.params.id);
-    const updatedUser = userModel.update(id, req.body);
-    if (!updatedUser) return res.status(404).json({ message: 'User not found' });
-    res.json(updatedUser);
-};
+  res.json(user);
+});
 
-const deleteUser = (req, res) => {
-    const id = parseInt(req.params.id);
-    const deletedUser = userModel.remove(id);
-    if (!deletedUser) return res.status(404).json({ message: 'User not found' });
-    res.json(deletedUser);
-};
+/**
+ * Create new user
+ * @route POST /users
+ */
+const createUser = asyncHandler(async (req, res) => {
+  const newUser = userModel.create({
+    name: req.body.name,
+    email: req.body.email,
+  });
+
+  res.status(201).json(newUser);
+});
+
+/**
+ * Update user
+ * @route PUT /users/:id
+ */
+const updateUser = asyncHandler(async (req, res, next) => {
+  const id = parseInt(req.params.id);
+  const updatedUser = userModel.update(id, req.body);
+
+  if (!updatedUser) {
+    return next(new AppError("User not found", 404));
+  }
+
+  res.json(updatedUser);
+});
+
+/**
+ * Delete user
+ * @route DELETE /users/:id
+ */
+const deleteUser = asyncHandler(async (req, res, next) => {
+  const id = parseInt(req.params.id);
+  const deletedUser = userModel.remove(id);
+
+  if (!deletedUser) {
+    return next(new AppError("User not found", 404));
+  }
+
+  res.json(deletedUser);
+});
 
 module.exports = {
-    getAllUsers,
-    getUserById,
-    createUser,
-    updateUser,
-    deleteUser
+  getAllUsers,
+  getUserById,
+  createUser,
+  updateUser,
+  deleteUser,
 };
